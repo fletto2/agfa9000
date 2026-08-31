@@ -1,3 +1,5 @@
+
+
 # Agfa Compugraphic 9000PS - Reverse Engineering & Emulator
 
 Reverse engineering analysis and emulator for the **Agfa Compugraphic 9000PS PostScript RIP** (Raster Image Processor) used with the Agfa 9400 imagesetter. The machine was featured on [Adrian's Digital Basement](https://www.youtube.com/@adriansdigitalbasement) — this project analyzes the firmware ROMs and hard drive image, and includes a working emulator that boots the original firmware.
@@ -59,7 +61,7 @@ src/
 - SCC #1 interrupt is Level 5 autovector (redirect at RAM 0x0200002C)
 - CIO timer calibration uses SCC BRG zero-count as reference oscillator
 - PS interpreter input comes through SCC DMA (bus latch 0x06000000), not compact SCC
-- SCSI selection uses standard NCR 5380 ICR register (not the bus control latch)
+- SCSI selection uses bus control latch at 0x06000000 (not the NCR 5380 ICR register)
 - 4MB RAM minimum required (system variables extend to 0x02022290+)
 
 ## What's Here
